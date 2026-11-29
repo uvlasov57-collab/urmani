@@ -7,5 +7,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute
 document.addEventListener('click',e=>{if(!e.target.closest('.site-header'))setMenu(false)});
 const event=(name,params)=>{if(typeof window.ym==='function')window.ym(106315549,'reachGoal',name,params||{});};
 document.querySelectorAll('[data-goal]').forEach(a=>a.addEventListener('click',()=>event(a.dataset.goal)));
-document.querySelector('#home-search').addEventListener('submit',e=>{const input=e.currentTarget.elements.q;if(!input.value.trim()){e.preventDefault();input.focus();return;}input.value=input.value.trim();event('home_search');});
+const searchForm = document.querySelector('#home-search');
+searchForm.addEventListener('formdata', ({formData}) => {
+  for (const [key, value] of new URLSearchParams(location.search)) {
+    if (key.startsWith('utm_') || key === 'yclid' || key === '_ym_debug') {
+      formData.append(key, value);
+    }
+  }
+});
+searchForm.addEventListener('submit',e=>{const input=e.currentTarget.elements.q;if(!input.value.trim()){e.preventDefault();input.focus();return;}input.value=input.value.trim();event('home_search');});
 })();
